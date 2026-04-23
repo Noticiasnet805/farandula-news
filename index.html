@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farándula News</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f4f4;
+      color: #222;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    nav {
+      background: #e91e63;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 30px auto;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    .card p {
+      margin-bottom: 15px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    button {
+      background: #e91e63;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #c2185b;
+    }
+
+    .detalle, .formulario {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      margin-top: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    textarea {
+      height: 120px;
+      resize: none;
+    }
+
+    footer {
+      margin-top: 40px;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>FARÁNDULA NEWS</h1>
+  <p>Lo último de tus celebridades favoritas</p>
+</header>
+
+<nav>
+  <a href="#">Inicio</a>
+  <a href="#">Noticias</a>
+  <a href="#">Tendencias</a>
+  <a href="#">Celebridades</a>
+  <a href="#">Contacto</a>
+</nav>
+
+<div class="container">
+
+  <h2>Noticias Destacadas</h2>
+
+  <div id="contenedor-noticias" class="grid"></div>
+
+  <section id="detalle" class="detalle">
+    <h2>Detalle de la noticia</h2>
+    <p>Aquí aparecerá la noticia completa cuando presiones “Leer más”.</p>
+  </section>
+
+  <section class="formulario">
+    <h2>Agregar Nueva Noticia</h2>
+
+    <input type="text" id="titulo" placeholder="Título de la noticia">
+    <textarea id="texto" placeholder="Escribe la noticia completa"></textarea>
+
+    <button onclick="agregarNoticia()">Publicar noticia</button>
+  </section>
+
+</div>
+
+<section class="detalle">
+  <h2>Contacto</h2>
+  <p><strong>Correo:</strong> juanroblox131@gmail.com</p>
+  <p><strong>Teléfono:</strong> 3244224996</p>
+  <p>Para publicidad, colaboraciones, notas de prensa o información exclusiva del mundo del entretenimiento, puedes comunicarte directamente a través de nuestros canales oficiales.</p>
+</section>
+
+<footer>
+  <p>© 2026 Farándula News - Todos los derechos reservados</p>
+</footer>
+
+<script>
+  let noticias = JSON.parse(localStorage.getItem("noticias")) || [
+    {
+      titulo: "Shakira anuncia nueva gira internacional y emociona a sus seguidores",
+      texto: "La cantante colombiana Shakira confirmó una nueva gira internacional que incluirá varias ciudades de América Latina y Europa. La noticia generó gran emoción entre sus seguidores, quienes rápidamente hicieron tendencia el anuncio en redes sociales. La artista aseguró que este nuevo tour incluirá una producción más grande, nuevas canciones y un recorrido por sus mayores éxitos musicales.",
+      imagen: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=800"
+    },
+    {
+      titulo: "Karol G continúa dominando plataformas con su más reciente lanzamiento musical",
+      texto: "La artista paisa Karol G volvió a posicionarse entre las más escuchadas del momento gracias al lanzamiento de su nueva producción musical. El sencillo alcanzó millones de reproducciones en pocas horas y recibió comentarios positivos de fanáticos y críticos. Su propuesta visual, acompañada de una fuerte estrategia digital, consolidó nuevamente su presencia internacional.",
+      imagen: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800"
+    },
+    {
+      titulo: "Premios internacionales de cine reúnen a grandes celebridades del espectáculo",
+      texto: "Durante una importante ceremonia internacional de cine, reconocidos actores, directores y figuras públicas desfilaron por la alfombra roja con llamativos estilos y declaraciones que captaron la atención de la prensa mundial. El evento dejó momentos virales, importantes premiaciones y varias sorpresas que siguen dando de qué hablar en el mundo de la farándula y el entretenimiento.",
+      imagen: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800"
+    }
+  ];
+
+  function mostrarNoticias() {
+    let contenedor = document.getElementById("contenedor-noticias");
+    contenedor.innerHTML = "";
+
+    noticias.forEach(function(noticia) {
+      contenedor.innerHTML += `
+        <div class="card">
+          <img src="${noticia.imagen}" alt="Noticia">
+          <div class="card-content">
+            <h3>${noticia.titulo}</h3>
+            <p>${noticia.texto.substring(0, 90)}...</p>
+            <button onclick="leerMas('${noticia.titulo}', '${noticia.texto}')">Leer más</button>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  function leerMas(titulo, texto) {
+    document.getElementById("detalle").innerHTML = `
+      <h2>${titulo}</h2>
+      <p>${texto}</p>
+    `;
+  }
+
+  function agregarNoticia() {
+    let titulo = document.getElementById("titulo").value;
+    let texto = document.getElementById("texto").value;
+
+    if (titulo === "" || texto === "") {
+      alert("Por favor completa todos los campos");
+      return;
+    }
+
+    let nuevaNoticia = {
+      titulo: titulo,
+      texto: texto,
+      imagen: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800"
+    };
+
+    noticias.push(nuevaNoticia);
+    localStorage.setItem("noticias", JSON.stringify(noticias));
+
+    document.getElementById("titulo").value = "";
+    document.getElementById("texto").value = "";
+
+    mostrarNoticias();
+  }
+
+  mostrarNoticias();
+</script>
+
+</body>
+</html>
